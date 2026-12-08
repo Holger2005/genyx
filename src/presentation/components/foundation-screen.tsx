@@ -24,7 +24,6 @@ export function FoundationScreen({
     { href: "#home", label: content.home },
     { href: "#services", label: content.explore },
     { href: "#work", label: content.workTitle },
-    { href: "#products", label: locale === "es" ? "Productos" : "Products" },
     { href: "#about", label: content.aboutTitle },
     { href: "#contact", label: content.contact },
   ];
@@ -58,11 +57,15 @@ export function FoundationScreen({
             <h1 id="hero-title">{content.title}</h1>
             <p className="description">{content.description}</p>
             <div className="hero-actions">
-              <a className="action action-primary" href="#services">
-                {content.explore} <span aria-hidden="true">↗</span>
-              </a>
-              <a className="action action-secondary" href="#contact">
-                {content.contact}
+              <Link
+                prefetch={false}
+                className="action action-primary"
+                href={`/${locale}/consultation`}
+              >
+                {content.consultationAction} <span aria-hidden="true">↗</span>
+              </Link>
+              <a className="action action-secondary" href="#services">
+                {content.explore}
               </a>
             </div>
           </div>
@@ -103,17 +106,21 @@ export function FoundationScreen({
             {locale === "es" ? "Ver portafolio" : "View portfolio"}
           </Link>
         </section>
-        <section id="products" className="section" tabIndex={-1}>
-          <p className="eyebrow">03 / PRODUCTS</p>
-          <h2>{locale === "es" ? "Productos Genyx" : "Genyx products"}</h2>
-          <Link prefetch={false} className="action action-secondary" href={`/${locale}/products`}>
-            {locale === "es" ? "Consultar catálogo" : "Browse catalog"}
-          </Link>
-        </section>
         <section id="about" className="section" tabIndex={-1} aria-labelledby="about-title">
-          <p className="eyebrow">04 / GENYX</p>
+          <p className="eyebrow">03 / GENYX</p>
           <h2 id="about-title">{content.aboutTitle}</h2>
           <p className="description">{content.aboutDescription}</p>
+          <ol className="service-grid process-grid">
+            {content.processSteps.map((step, index) => (
+              <li className="service-card" key={step.title}>
+                <span className="eyebrow" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </section>
         <section
           id="contact"
@@ -121,18 +128,14 @@ export function FoundationScreen({
           tabIndex={-1}
           aria-labelledby="contact-title"
         >
-          <p className="eyebrow">05 / CONTACT</p>
+          <p className="eyebrow">04 / CONTACT</p>
           <h2 id="contact-title">{content.contactTitle}</h2>
           <p className="description">{content.contactDescription}</p>
           <Link prefetch={false} className="action action-secondary" href={`/${locale}/inquiry`}>
             {locale === "es" ? "Preparar proyecto" : "Prepare project"}
           </Link>
-          <Link
-            prefetch={false}
-            className="action action-secondary"
-            href={`/${locale}/consultation`}
-          >
-            {locale === "es" ? "Consultoría de 30 minutos" : "30-minute consultation"}
+          <Link prefetch={false} className="action action-primary" href={`/${locale}/consultation`}>
+            {content.consultationAction}
           </Link>
           <WhatsAppAction locale={locale} number={whatsappNumber} />
         </section>
@@ -146,6 +149,9 @@ export function FoundationScreen({
             </a>
           ))}
         </nav>
+        <Link prefetch={false} href={`/${locale}/products`}>
+          {locale === "es" ? "Productos" : "Products"}
+        </Link>
         <Link prefetch={false} href={`/${locale}/privacy`}>
           {locale === "es" ? "Privacidad" : "Privacy"}
         </Link>

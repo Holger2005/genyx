@@ -56,7 +56,12 @@ describe("editorial content", () => {
   it("validates all committed content and local media files", () => {
     expect(validateServices(services)).toHaveLength(services.length);
     expect(validateProducts(products)).toHaveLength(products.length);
-    expect(validateSite(site).es.title).toBe(site.es.title);
+    const copy = validateSite(site);
+    expect(copy.es.title).toBe(site.es.title);
+    for (const locale of ["es", "en"] as const) {
+      expect(copy[locale].processSteps).toHaveLength(3);
+      expect(copy[locale].consultationAction).toBe(site[locale].consultationAction);
+    }
     const result = validateProjects(projects);
     expect(result).toHaveLength(projects.length);
     for (const project of result) {
