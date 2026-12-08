@@ -110,6 +110,11 @@ html:has(dialog[open]) {
   padding-block: clamp(3rem, 8vw, 8rem);
 }
 
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 5.5vw, 6.5rem);
+  max-width: 15ch;
+}
+
 .hero-copy {
   display: grid;
   min-width: 0;
@@ -263,6 +268,16 @@ h2 {
 .service-card p {
   color: var(--muted);
   line-height: 1.5;
+}
+
+.process-grid {
+  padding: 0;
+  list-style: none;
+}
+
+.process-grid .service-card {
+  justify-content: flex-start;
+  min-height: 0;
 }
 
 .feature-panel {
@@ -762,8 +777,7 @@ h2 {
   text-underline-offset: 0.25em;
 }
 
-#services > .action,
-#products > .action {
+#services > .action {
   justify-self: start;
   max-width: 100%;
 }

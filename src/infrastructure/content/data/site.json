@@ -1,44 +1,74 @@
 {
   "es": {
-    "title": "Ingeniería para lo que viene.",
-    "description": "Software a medida, automatización e inteligencia artificial para transformar empresas.",
+    "title": "Software que simplifica cómo trabaja tu negocio.",
+    "description": "Creamos sitios web, sistemas a medida y automatizaciones para vender en línea, ordenar tus operaciones y reducir las tareas manuales.",
     "status": "Prototipo visual · Integraciones comerciales en desarrollo",
     "language": "English",
     "eyebrow": "SOFTWARE / AUTOMATIZACIÓN / INTELIGENCIA",
-    "explore": "Explorar soluciones",
+    "explore": "Explorar servicios",
     "contact": "Hablemos",
     "menu": "Menú",
     "close": "Cerrar",
     "skip": "Saltar al contenido",
     "home": "Inicio",
-    "servicesTitle": "Tecnología sin compromisos.",
-    "servicesIntro": "Seis especialidades. Una misma disciplina: ingeniería orientada a resultados.",
-    "workTitle": "Ingeniería aplicada.",
-    "workDescription": "Explora nuestros casos de estudio y demostraciones técnicas.",
-    "aboutTitle": "Precisión en cada decisión.",
-    "aboutDescription": "Construimos tecnología con una visión clara: calidad, seguridad y evolución sostenible.",
-    "contactTitle": "Tu visión. Nuestra ingeniería.",
-    "contactDescription": "Prepara tu proyecto y consulta los canales de contacto disponibles."
+    "servicesTitle": "Qué podemos resolver",
+    "servicesIntro": "Desde una web que facilite las reservas hasta un sistema que conecte pedidos e inventario. Empezamos por la necesidad concreta de tu negocio.",
+    "workTitle": "Genyx en acción",
+    "workDescription": "Explora nuestro prototipo: un sitio bilingüe con una experiencia 3D y pruebas automatizadas. Es una demostración propia, no un caso de cliente.",
+    "aboutTitle": "Cómo trabajamos",
+    "aboutDescription": "Acordamos el alcance, probamos los flujos principales y documentamos lo que entregamos.",
+    "contactTitle": "Hablemos de tu proyecto",
+    "contactDescription": "En una consulta gratuita de 30 minutos revisamos qué quieres resolver y qué conviene hacer primero. No necesitas un documento técnico ni compartir información sensible.",
+    "consultationAction": "Consulta gratuita de 30 minutos",
+    "processSteps": [
+      {
+        "title": "Entendemos el problema",
+        "description": "Revisamos cómo trabajas hoy, qué herramientas usas y qué quieres mejorar."
+      },
+      {
+        "title": "Definimos el alcance",
+        "description": "Acordamos qué debe hacer la primera versión y cómo sabremos si cumple su objetivo."
+      },
+      {
+        "title": "Construimos y probamos",
+        "description": "Mostramos avances con ejemplos, probamos los flujos acordados y dejamos instrucciones de uso."
+      }
+    ]
   },
   "en": {
-    "title": "Engineering what comes next.",
-    "description": "Custom software, automation and artificial intelligence to transform businesses.",
+    "title": "Software that simplifies how your business works.",
+    "description": "We build websites, custom software, and automations to help you sell online, organize your operations, and reduce manual work.",
     "status": "Visual prototype · Commercial integrations in development",
     "language": "Español",
     "eyebrow": "SOFTWARE / AUTOMATION / INTELLIGENCE",
-    "explore": "Explore solutions",
+    "explore": "Explore services",
     "contact": "Let's talk",
     "menu": "Menu",
     "close": "Close",
     "skip": "Skip to content",
     "home": "Home",
-    "servicesTitle": "Technology without compromise.",
-    "servicesIntro": "Six specialties. One discipline: engineering for meaningful outcomes.",
-    "workTitle": "Engineering in practice.",
-    "workDescription": "Explore our case studies and technical demonstrations.",
-    "aboutTitle": "Precision in every decision.",
-    "aboutDescription": "We build technology with a clear vision: quality, security and sustainable evolution.",
-    "contactTitle": "Your vision. Our engineering.",
-    "contactDescription": "Prepare your project and explore the available contact channels."
+    "servicesTitle": "What we can help with",
+    "servicesIntro": "From a website that makes booking easier to a system that connects orders and inventory. We start with what your business needs.",
+    "workTitle": "Genyx in action",
+    "workDescription": "Explore our prototype: a bilingual website with a 3D experience and automated tests. It’s our own technical demo, not a client project.",
+    "aboutTitle": "How we work",
+    "aboutDescription": "We agree on the scope, test the key workflows, and document what we deliver.",
+    "contactTitle": "Let’s talk about your project",
+    "contactDescription": "In a free 30-minute consultation, we look at what you want to solve and what makes sense to do first. No technical brief or sensitive information required.",
+    "consultationAction": "Free 30-minute consultation",
+    "processSteps": [
+      {
+        "title": "Understand the problem",
+        "description": "We learn how you work today, which tools you use, and what you want to improve."
+      },
+      {
+        "title": "Define the scope",
+        "description": "We agree on what the first version should do and how to tell if it works."
+      },
+      {
+        "title": "Build and test",
+        "description": "We show progress with examples, test the agreed workflows, and provide instructions for using what we deliver."
+      }
+    ]
   }
 }

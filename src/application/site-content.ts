@@ -25,6 +25,8 @@ export interface SiteContent {
   readonly workDescription: string;
   readonly aboutTitle: string;
   readonly aboutDescription: string;
+  readonly processSteps: readonly { readonly title: string; readonly description: string }[];
+  readonly consultationAction: string;
   readonly contactTitle: string;
   readonly contactDescription: string;
 }

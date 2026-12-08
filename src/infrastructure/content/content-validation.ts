@@ -175,6 +175,14 @@ function siteCopy(value: unknown, path: string): SiteCopy {
     workDescription: string(fields.workDescription, `${path}.workDescription`),
     aboutTitle: string(fields.aboutTitle, `${path}.aboutTitle`),
     aboutDescription: string(fields.aboutDescription, `${path}.aboutDescription`),
+    processSteps: list(fields.processSteps, `${path}.processSteps`, (value, stepPath) => {
+      const step = object(value, stepPath);
+      return {
+        title: string(step.title, `${stepPath}.title`),
+        description: string(step.description, `${stepPath}.description`),
+      };
+    }),
+    consultationAction: string(fields.consultationAction, `${path}.consultationAction`),
     contactTitle: string(fields.contactTitle, `${path}.contactTitle`),
     contactDescription: string(fields.contactDescription, `${path}.contactDescription`),
   };
