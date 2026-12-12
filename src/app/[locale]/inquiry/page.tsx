@@ -31,8 +31,8 @@ export default async function InquiryPage({ params }: { params: Promise<{ locale
       <h1>{locale === "es" ? "Prepara tu proyecto." : "Prepare your project."}</h1>
       <p className="description">
         {locale === "es"
-          ? "Define tus necesidades y crea un resumen antes de una consulta."
-          : "Define your requirements and create a summary before a consultation."}
+          ? "Describe únicamente el proceso administrativo de tu clínica. No ingreses nombres de pacientes ni información médica."
+          : "Describe only your clinic’s administrative workflow. Do not enter patient names or medical information."}
       </p>
       <InquiryForm locale={locale} services={services} />
       <Link href={`/${locale}/privacy`}>

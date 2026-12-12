@@ -1,9 +1,7 @@
 import Link from "next/link";
 import type { SiteContent } from "../../application/site-content";
 import { alternateLocale, type Locale } from "../../domain/locale";
-import type { PublishedProject } from "../../domain/portfolio/project";
 import { WhatsAppAction } from "../contact/whatsapp-action";
-import { ProjectGrid } from "../portfolio/project-grid";
 import { AmbientEnvironment } from "./ambient-environment";
 import { Brand } from "./brand";
 import { CinematicMenu } from "./cinematic-menu";
@@ -12,18 +10,17 @@ import { SculpturePreview } from "./sculpture-preview";
 export function FoundationScreen({
   locale,
   content,
-  projects,
   whatsappNumber,
 }: {
   locale: Locale;
   content: SiteContent;
-  projects: readonly PublishedProject[];
   whatsappNumber: string | null;
 }) {
   const links = [
     { href: "#home", label: content.home },
     { href: "#services", label: content.explore },
     { href: "#work", label: content.workTitle },
+    { href: `/${locale}/salud`, label: locale === "es" ? "Para clínicas" : "For clinics" },
     { href: "#about", label: content.aboutTitle },
     { href: "#contact", label: content.contact },
   ];
@@ -64,8 +61,8 @@ export function FoundationScreen({
               >
                 {content.consultationAction} <span aria-hidden="true">↗</span>
               </Link>
-              <a className="action action-secondary" href="#services">
-                {content.explore}
+              <a className="action action-secondary" href="#work">
+                {locale === "es" ? "Probar demo de citas" : "Try the booking demo"}
               </a>
             </div>
           </div>
@@ -98,12 +95,11 @@ export function FoundationScreen({
           tabIndex={-1}
           aria-labelledby="work-title"
         >
-          <p className="eyebrow">02 / SELECTED WORK</p>
+          <p className="eyebrow">02 / GENYX LAB</p>
           <h2 id="work-title">{content.workTitle}</h2>
           <p className="description">{content.workDescription}</p>
-          <ProjectGrid locale={locale} projects={projects} />
-          <Link prefetch={false} className="action action-secondary" href={`/${locale}/projects`}>
-            {locale === "es" ? "Ver portafolio" : "View portfolio"}
+          <Link prefetch={false} className="action action-secondary" href={`/${locale}/demo`}>
+            {locale === "es" ? "Probar demo de citas" : "Try the booking demo"}
           </Link>
         </section>
         <section id="about" className="section" tabIndex={-1} aria-labelledby="about-title">
@@ -149,9 +145,6 @@ export function FoundationScreen({
             </a>
           ))}
         </nav>
-        <Link prefetch={false} href={`/${locale}/products`}>
-          {locale === "es" ? "Productos" : "Products"}
-        </Link>
         <Link prefetch={false} href={`/${locale}/privacy`}>
           {locale === "es" ? "Privacidad" : "Privacy"}
         </Link>

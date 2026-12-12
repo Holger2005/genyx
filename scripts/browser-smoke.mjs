@@ -170,15 +170,15 @@ try {
     checkMetadata(html);
     for (const [suffix, expected] of [
       ["projects", 200],
-      ["projects/genyx", 200],
+      ["projects/genyx", 404],
+      ["demo", 200],
+      ["salud", 200],
       ["projects/_missing", 404],
       ["services", 200],
-      ["services/web", 200],
-      ["services/mobile", 200],
-      ["services/enterprise", 200],
-      ["services/ai", 200],
+      ["services/web", 404],
+      ["services/reminders", 200],
+      ["services/front-desk", 200],
       ["services/automation", 200],
-      ["services/integrations", 200],
       ["services/_missing", 404],
       ["products", 200],
       ["products/_missing", 404],
@@ -261,7 +261,7 @@ try {
     })`);
     assert.equal(summary.headings, 1);
     assert.equal(summary.main, 1);
-    assert.ok(summary.services >= 6);
+    assert.ok(summary.services >= 3);
     assert.equal(summary.fallback, "visible");
     assert.equal(summary.reduced, true);
     assert.equal(summary.webglReady, false);
@@ -324,34 +324,39 @@ try {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    const path = `/${locale}/projects/genyx`;
+    const path = `/${locale}/demo`;
     await command("Page.navigate", { url: origin + path });
     const loaded = `document.readyState === "complete" && location.pathname === "${path}"`;
-    await waitFor(() => evaluate(loaded), "case study loaded");
+    await waitFor(() => evaluate(loaded), "appointment demo loaded");
+    const status = (value) =>
+      evaluate(`document.querySelector("[data-demo-status]")?.dataset.demoStatus === "${value}"`);
+    const click = (selector) =>
+      evaluate(`document.querySelector(${JSON.stringify(selector)})?.click()`);
+    assert.equal(await evaluate("document.querySelectorAll('input, textarea').length"), 0);
+    await waitFor(async () => {
+      await click(".health-times button");
+      await click(".feature-panel button.action-primary");
+      return status("booked");
+    }, "simulated appointment booked");
+    await click(".health-times button:nth-of-type(2)");
     await waitFor(
-      () =>
-        evaluate(`(() => {
-          const images = [...document.querySelectorAll(".media-card img")];
-          return images.length > 0 && images.every(img => img.complete && img.naturalWidth > 0);
-        })()`),
-      "project media loaded",
+      () => evaluate("!document.querySelector('.feature-panel button.action-primary').disabled"),
+      "new slot selected",
     );
-    assert.equal(await evaluate("document.querySelectorAll('.demo-stage').length"), 1);
-    const videosHaveCaptions = await evaluate(`
-      [...document.querySelectorAll(".media-card video")].every(video =>
-        video.querySelector("track[kind=captions]"))
-    `);
-    assert.ok(videosHaveCaptions, "Every displayed video has captions");
-
+    await click(".feature-panel button.action-primary");
+    await waitFor(() => status("moved"), "simulated appointment rescheduled");
+    await click(".hero-actions button.action-secondary");
+    await waitFor(() => status("cancelled"), "simulated appointment cancelled");
     if (process.env.GENYX_CAPTURE === "1") {
       const folder = ".artifacts/genyx-media";
       await mkdir(folder, { recursive: true });
       await evaluate("document.fonts.ready.then(() => true)");
       const screenshot = await command("Page.captureScreenshot", { format: "png" });
-      await writeFile(join(folder, `genyx-case-study-${locale}.png`), screenshot.data, "base64");
-      await evaluate("document.getElementById('gallery-title').scrollIntoView()");
-      const gallery = await command("Page.captureScreenshot", { format: "png" });
-      await writeFile(join(folder, `genyx-gallery-${locale}.png`), gallery.data, "base64");
+      await writeFile(
+        join(folder, `genyx-appointment-demo-${locale}.png`),
+        screenshot.data,
+        "base64",
+      );
     }
   }
   await command("Emulation.setDeviceMetricsOverride", {

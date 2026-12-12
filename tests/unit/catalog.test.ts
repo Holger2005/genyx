@@ -7,12 +7,13 @@ describe("commercial catalog", () => {
   it("exposes matching localized services", () => {
     const es = getServices(staticCatalog, "es");
     const en = getServices(staticCatalog, "en");
-    expect(es.length).toBeGreaterThanOrEqual(6);
+    expect(es.map((item) => item.slug)).toEqual(["automation", "reminders", "front-desk"]);
     expect(es.map((item) => item.slug)).toEqual(en.map((item) => item.slug));
     expect(new Set(es.map((item) => item.slug)).size).toBe(es.length);
-    expect(findOffering(es, "web")?.title).toBeTruthy();
-    expect(findOffering(en, "web")?.title).toBeTruthy();
+    expect(findOffering(es, "automation")?.title).toBeTruthy();
+    expect(findOffering(en, "automation")?.title).toBeTruthy();
     expect(findOffering(es, "_missing")).toBeUndefined();
+    expect(findOffering(es, "web")).toBeUndefined();
     expect(es.every((item) => item.deliverables.length > 0)).toBe(true);
   });
 
