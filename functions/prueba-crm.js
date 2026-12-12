@@ -12,7 +12,7 @@ const headers = {
   "Cache-Control": "no-store",
   "X-Robots-Tag": "noindex, nofollow",
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
+  "Referrer-Policy": "same-origin",
   "Content-Security-Policy":
     "default-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
 };

@@ -43,6 +43,7 @@ test("the form does not expose a secret, connection string, or personal input", 
   const res = await onRequest(context());
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(res.headers.get("referrer-policy"), "same-origin");
   const page = await res.text();
   assert.match(page, /type="password"/);
   assert.doesNotMatch(page, new RegExp(code));
