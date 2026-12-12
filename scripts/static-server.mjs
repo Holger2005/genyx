@@ -8,6 +8,7 @@ export function createStaticServer(directory = "out") {
   const files = auditStatic(root);
   files.delete("_headers");
   files.delete("_redirects");
+  files.delete("_routes.json");
   const types = {
     html: "text/html; charset=utf-8",
     txt: "text/plain; charset=utf-8",

@@ -52,6 +52,8 @@ try {
     "/scripts/admin-start.mjs",
     "/_headers",
     "/_redirects",
+    "/_routes.json",
+    "/prueba-crm",
   ]) {
     const response = await request(path);
     assert.equal(response.status, 404, path);

@@ -43,6 +43,9 @@ jobs:
       - name: Quality checks
         run: npm run check
 
+      - name: Isolated Pages CRM lab tests
+        run: node --test tests/foundation/pages-crm-lab.test.mjs tests/foundation/relay-pages-crm-lab.test.mjs
+
       - name: Secret policy regression tests
         run: npm run test:security
 
