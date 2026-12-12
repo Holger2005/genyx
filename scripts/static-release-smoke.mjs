@@ -25,7 +25,7 @@ try {
   assert.equal(entry.status, 302);
   assert.equal(entry.headers.get("location"), "/es");
   const pages = files.filter((path) => /^(es|en)(?:\/[^.]+)?\.html$/.test(path));
-  assert.equal(pages.length, 28, "Expected bilingual public pages");
+  assert.equal(pages.length, 24, "Expected bilingual public pages");
 
   for (const path of pages) {
     const response = await request("/" + path.slice(0, -5));
@@ -48,6 +48,8 @@ try {
     "/api/leads",
     "/api/inquiry",
     "/es/products/unavailable",
+    "/es/projects/genyx",
+    "/en/services/web",
     "/.env.local",
     "/scripts/admin-start.mjs",
     "/_headers",

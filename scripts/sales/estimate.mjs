@@ -1,4 +1,13 @@
-const services = ["web", "mobile", "enterprise", "ai", "automation", "integrations"];
+const services = [
+  "web",
+  "mobile",
+  "enterprise",
+  "ai",
+  "automation",
+  "integrations",
+  "reminders",
+  "front-desk",
+];
 
 function integer(value, min, max, label) {
   if (!Number.isSafeInteger(value) || value < min || value > max) {

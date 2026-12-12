@@ -1,150 +1,75 @@
 [
   {
-    "slug": "web",
-    "content": {
-      "es": {
-        "title": "Desarrollo web",
-        "description": "Presenta tus servicios, publica un catálogo o facilita las reservas con una web que se adapte al celular y a la computadora.",
-        "audience": "Empresas que necesitan una presencia digital o un sistema web.",
-        "deliverables": [
-          "Diseño adaptable y prototipo de interfaz.",
-          "Implementación web y pruebas de los flujos acordados.",
-          "Documentación técnica y guía de entrega."
-        ]
-      },
-      "en": {
-        "title": "Web development",
-        "description": "Present your services, publish a catalog, or make booking easier with a website that works on phones and computers.",
-        "audience": "Businesses needing a digital presence or a web system.",
-        "deliverables": [
-          "Responsive design and interface prototype.",
-          "Web implementation and tests for agreed workflows.",
-          "Technical documentation and handover guide."
-        ]
-      }
-    }
-  },
-  {
-    "slug": "mobile",
-    "content": {
-      "es": {
-        "title": "Aplicaciones móviles",
-        "description": "Consulta información, registra solicitudes o actualiza tareas desde el teléfono, según el proceso de tu equipo.",
-        "audience": "Organizaciones que necesitan digitalizar procesos desde dispositivos móviles.",
-        "deliverables": [
-          "Definición de flujos y prototipo móvil.",
-          "Implementación para las plataformas acordadas.",
-          "Pruebas de navegación y guía de entrega."
-        ]
-      },
-      "en": {
-        "title": "Mobile applications",
-        "description": "Let your team look up information, log requests, or update tasks from their phones.",
-        "audience": "Organizations digitizing workflows on mobile devices.",
-        "deliverables": [
-          "Workflow definition and mobile prototype.",
-          "Implementation for the agreed platforms.",
-          "Navigation tests and handover guide."
-        ]
-      }
-    }
-  },
-  {
-    "slug": "enterprise",
-    "content": {
-      "es": {
-        "title": "Software empresarial",
-        "description": "Reúne pedidos, inventario o reportes en un sistema que siga el proceso real de tu negocio.",
-        "audience": "Empresas con procesos manuales o sistemas desconectados.",
-        "deliverables": [
-          "Levantamiento de requisitos y modelo de datos.",
-          "Módulos de negocio con permisos según alcance.",
-          "Pruebas funcionales y documentación de operación."
-        ]
-      },
-      "en": {
-        "title": "Enterprise software",
-        "description": "Bring orders, inventory, or reporting into a system that matches how your business works.",
-        "audience": "Businesses with manual processes or disconnected systems.",
-        "deliverables": [
-          "Requirements discovery and data model.",
-          "Business modules with scoped permissions.",
-          "Functional tests and operational documentation."
-        ]
-      }
-    }
-  },
-  {
-    "slug": "ai",
-    "content": {
-      "es": {
-        "title": "Inteligencia artificial",
-        "description": "Evaluamos si la IA ayuda con tareas concretas, como clasificar solicitudes o resumir documentos, antes de integrarla.",
-        "audience": "Equipos que desean evaluar la IA en una tarea concreta.",
-        "deliverables": [
-          "Evaluación de viabilidad y riesgos de datos.",
-          "Prototipo y criterios de evaluación acordados.",
-          "Documentación de límites y revisión humana."
-        ]
-      },
-      "en": {
-        "title": "Artificial intelligence",
-        "description": "We test whether AI helps with a specific task, like sorting requests or summarizing documents, before integrating it.",
-        "audience": "Teams evaluating AI for a specific task.",
-        "deliverables": [
-          "Feasibility and data risk assessment.",
-          "Prototype and agreed evaluation criteria.",
-          "Documentation of limitations and human review."
-        ]
-      }
-    }
-  },
-  {
     "slug": "automation",
     "content": {
       "es": {
-        "title": "Automatización",
-        "description": "Conecta formularios, hojas de cálculo y otras herramientas para registrar datos y avisar a tu equipo sin copiar todo a mano.",
-        "audience": "Equipos con procesos repetitivos y transferencias manuales de datos.",
+        "title": "Agendamiento de citas",
+        "description": "Reúne solicitudes, horarios disponibles y confirmaciones en un mismo flujo.",
+        "audience": "Clínicas y consultorios que coordinan citas manualmente.",
         "deliverables": [
-          "Mapa del proceso y requisitos de integración.",
-          "Flujo automatizado con tratamiento de errores.",
-          "Pruebas con datos de ejemplo y guía de mantenimiento."
+          "Revisión del flujo de reservas.",
+          "Prototipo con horarios ficticios.",
+          "Pruebas de confirmación y cambios de horario."
         ]
       },
       "en": {
-        "title": "Automation",
-        "description": "Connect forms, spreadsheets, and other tools so information reaches your team without being copied by hand.",
-        "audience": "Teams with repetitive tasks and manual data transfers.",
+        "title": "Appointment scheduling",
+        "description": "Bring requests, available times, and confirmations into one workflow.",
+        "audience": "Clinics and practices that coordinate appointments manually.",
         "deliverables": [
-          "Process map and integration requirements.",
-          "Automated workflow with error handling.",
-          "Sample-data tests and maintenance guide."
+          "Review of the booking workflow.",
+          "Prototype with fictional times.",
+          "Tests for confirmations and rescheduling."
         ]
       }
     }
   },
   {
-    "slug": "integrations",
+    "slug": "reminders",
     "content": {
       "es": {
-        "title": "APIs e integraciones",
-        "description": "Haz que tus sistemas compartan los datos necesarios sin volver a ingresarlos en cada plataforma.",
-        "audience": "Organizaciones que necesitan conectar sistemas existentes.",
+        "title": "Recordatorios y confirmaciones",
+        "description": "Organiza el envío de recordatorios y la respuesta de confirmación según los canales acordados.",
+        "audience": "Equipos que invierten tiempo confirmando cada cita.",
         "deliverables": [
-          "Contrato de API y modelo de intercambio.",
-          "Integración con autenticación según el alcance.",
-          "Pruebas de integración y documentación técnica."
+          "Diseño de mensajes y momentos de envío.",
+          "Simulación de confirmación.",
+          "Revisión de los canales antes de activar envíos."
         ]
       },
       "en": {
-        "title": "APIs and integrations",
-        "description": "Let your systems share the information they need without entering it again on each platform.",
-        "audience": "Organizations needing to connect existing systems.",
+        "title": "Reminders and confirmations",
+        "description": "Organize reminders and confirmation replies using agreed channels.",
+        "audience": "Teams that spend time confirming every appointment.",
         "deliverables": [
-          "API contract and exchange model.",
-          "Integration with scoped authentication.",
-          "Integration tests and technical documentation."
+          "Message and timing design.",
+          "Confirmation simulation.",
+          "Channel review before enabling messages."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "front-desk",
+    "content": {
+      "es": {
+        "title": "Seguimiento de recepción",
+        "description": "Mantén a la vista las solicitudes pendientes, cancelaciones y cambios de horario.",
+        "audience": "Recepciones que coordinan solicitudes desde varios canales.",
+        "deliverables": [
+          "Estados de seguimiento para recepción.",
+          "Prueba de cambios y cancelaciones.",
+          "Guía de operación y responsabilidades."
+        ]
+      },
+      "en": {
+        "title": "Front desk follow-up",
+        "description": "Keep pending requests, cancellations, and schedule changes visible.",
+        "audience": "Front desks coordinating requests across several channels.",
+        "deliverables": [
+          "Follow-up statuses for front desk staff.",
+          "Rescheduling and cancellation tests.",
+          "Operating guide and responsibilities."
         ]
       }
     }

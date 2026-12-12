@@ -15,7 +15,7 @@ npm run build:static
 npm run preview:static
 ```
 
-Open http://127.0.0.1:3220. Test both languages, project details, service pages,
+Open http://127.0.0.1:3220. Test both languages, the appointment demo, the healthcare landing page, service pages,
 the empty product catalog, consultation, privacy, and unknown routes.
 The preview approximates Pages routing and headers, not the provider itself.
 The static build changes .next output; run npm run build before npm run start.

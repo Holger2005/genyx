@@ -37,7 +37,8 @@ for locale in es en; do
   done
   audit "$locale-home-desktop" "$locale" --preset=desktop
   audit "$locale-projects-mobile" "$locale/projects"
-  audit "$locale-case-mobile" "$locale/projects/genyx"
+  audit "$locale-demo-mobile" "$locale/demo"
+  audit "$locale-health-mobile" "$locale/salud"
   audit "$locale-services-mobile" "$locale/services"
   audit "$locale-products-mobile" "$locale/products"
   audit "$locale-inquiry-mobile" "$locale/inquiry"
