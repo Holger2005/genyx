@@ -6,15 +6,14 @@ import { inspectStaticPage } from "./static-seo.mjs";
 const pages = [
   "",
   "/projects",
-  "/projects/genyx",
+  "/demo",
+  "/salud",
   "/services",
   "/products",
   "/inquiry",
   "/consultation",
   "/privacy",
-  ...["web", "mobile", "enterprise", "ai", "automation", "integrations"].map(
-    (slug) => "/services/" + slug,
-  ),
+  ...["automation", "reminders", "front-desk"].map((slug) => "/services/" + slug),
 ];
 const expected = new Set(
   ["es", "en"].flatMap((locale) => pages.map((page) => locale + page + ".html")),

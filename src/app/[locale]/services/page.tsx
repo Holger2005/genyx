@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   return previewMetadata(
     locale,
-    locale === "es" ? "Servicios especializados" : "Specialized services",
+    locale === "es" ? "Automatizaciones para salud" : "Healthcare automation services",
     locale === "es"
-      ? "Soluciones a medida. El alcance se define para cada proyecto."
-      : "Custom solutions. Scope is defined for each project.",
+      ? "Agendamiento, recordatorios y seguimiento administrativo para clínicas y consultorios."
+      : "Booking, reminders, and administrative follow-up for clinics and practices.",
   );
 }
 
@@ -27,11 +27,11 @@ export default async function CatalogPage({ params }: { params: Promise<{ locale
   return (
     <PortfolioShell locale={locale} path="/services">
       <p className="eyebrow">GENYX / SERVICES</p>
-      <h1>{es ? "Servicios especializados." : "Specialized services."}</h1>
+      <h1>{es ? "Automatizaciones para salud." : "Healthcare automation services."}</h1>
       <p className="description">
         {es
-          ? "Soluciones a medida. El alcance se define para cada proyecto."
-          : "Custom solutions. Scope is defined for each project."}
+          ? "Agendamiento, recordatorios y seguimiento administrativo para clínicas y consultorios."
+          : "Booking, reminders, and administrative follow-up for clinics and practices."}
       </p>
       <OfferingGrid locale={locale} items={items} section="services" />
     </PortfolioShell>

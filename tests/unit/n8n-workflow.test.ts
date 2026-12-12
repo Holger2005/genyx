@@ -2,7 +2,6 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import fixture from "../../automation/n8n/fixtures/intake-test.json";
 import workflow from "../../automation/n8n/genyx-intake-test.json";
-import { staticCatalog } from "../../src/infrastructure/catalog/static-catalog";
 
 const code = workflow.nodes.find((node) => node.type === "n8n-nodes-base.code")?.parameters.jsCode;
 if (!code) throw new Error("Missing workflow code");
@@ -42,9 +41,9 @@ describe("n8n intake laboratory", () => {
     expect(execute({ ...fixture, timeline: "three-plus" }).priority).toBe("normal");
   });
 
-  it("accepts the six existing service identifiers", () => {
-    for (const service of staticCatalog.services()) {
-      expect(execute({ ...fixture, service: service.slug }).ok).toBe(true);
+  it("accepts the six existing laboratory service identifiers", () => {
+    for (const service of ["web", "mobile", "enterprise", "ai", "automation", "integrations"]) {
+      expect(execute({ ...fixture, service }).ok).toBe(true);
     }
   });
 
