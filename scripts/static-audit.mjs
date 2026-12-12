@@ -40,7 +40,7 @@ export function auditStatic(root) {
       const allowed =
         expected.has(relative) ||
         relative === "_not-found.html" ||
-        ["_headers", "_redirects"].includes(relative) ||
+        ["_headers", "_redirects", "_routes.json"].includes(relative) ||
         /^_next\/static\/[A-Za-z0-9_./-]+\.(?:js|css|woff2?|ttf|otf|png|svg|webp|json)$/.test(
           relative,
         ) ||
@@ -70,11 +70,19 @@ export function auditStatic(root) {
     }
   }
   walk(root);
-  for (const path of [...expected, "_headers", "_redirects"]) {
+  for (const path of [...expected, "_headers", "_redirects", "_routes.json"]) {
     if (!found.has(path)) throw new Error("Missing static artifact: " + path);
   }
   if (!readFileSync(join(root, "_headers"), "utf8").includes("X-Robots-Tag: noindex, nofollow")) {
     throw new Error("Preview must remain noindex");
+  }
+  const routes = JSON.parse(readFileSync(join(root, "_routes.json"), "utf8"));
+  if (
+    routes.version !== 1 ||
+    JSON.stringify(routes.include) !== '["/prueba-crm"]' ||
+    JSON.stringify(routes.exclude) !== "[]"
+  ) {
+    throw new Error("Functions must stay confined to the CRM lab route");
   }
   const titles = new Set();
   for (const [path, html] of htmlPages) {

@@ -16,7 +16,7 @@ const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 
-for (const name of ["_headers", "_redirects"]) {
+for (const name of ["_headers", "_redirects", "_routes.json"]) {
   copyFileSync("deployment/cloudflare/" + name, "out/" + name);
 }
 auditStatic("out");
